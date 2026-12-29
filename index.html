@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07101c">
+  <meta name="description" content="PREUVE — tableau de bord et dossier de preuves pour certifications gratuites. Badges, attestations et certificats de complétion.">
+  <title>PREUVE — L’assembleur de certifications</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="top">
+    <div class="wrap topbar">
+      <a class="brand" href="#top" aria-label="PREUVE, retour en haut">
+        <span class="logo" aria-hidden="true">P</span>
+        <span>PREUVE<small>par Twin · dossier de compétences</small></span>
+      </a>
+      <div class="top-meta"><span class="pulse" aria-hidden="true"></span><span id="topCount">17 parcours · 1 seul dossier</span></div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Tableau de bord · certificats gratuits</div>
+          <h1>Toutes tes certifications.<br><span>Un seul dossier.</span></h1>
+          <p class="lede">Repère ce qui reste à faire, ouvre le bon parcours, garde la preuve et assemble un résumé crédible à publier — sans inventer aucun badge.</p>
+          <div class="intro-chips" aria-label="Caractéristiques">
+            <span class="chip">17 parcours recensés</span>
+            <span class="chip">1 confirmé</span>
+            <span class="chip">Données locales</span>
+            <span class="chip">Badges de complétion, pas diplômes</span>
+          </div>
+        </div>
+        <aside class="hero-side" aria-label="Progression">
+          <div class="hero-num" id="heroNum">1 / 17</div>
+          <div class="hero-label">parcours confirmés dans ton dossier</div>
+          <div class="progress" aria-hidden="true"><i id="heroProgress" style="width:6%"></i></div>
+          <div class="hero-note" id="heroNote">1 confirmé · 16 à faire ou à confirmer</div>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Sections de PREUVE">
+      <button class="tab active" role="tab" aria-selected="true" data-action="tab" data-tab="dashboard">Tableau de bord</button>
+      <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="parcours">Parcours <small id="tabParcoursCount">17</small></button>
+      <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="assemblage">Mon dossier <small id="tabDoneCount">1</small></button>
+    </nav>
+
+    <section class="page active" id="page-dashboard" role="tabpanel" aria-label="Tableau de bord">
+      <div class="stats" id="dashStats"></div>
+      <div class="split">
+        <div id="nextMount"></div>
+        <div class="panel">
+          <p class="eyebrow">Feuille de route conseillée</p>
+          <h2>Commencer court.</h2>
+          <p class="muted" style="font-size:13px;margin:8px 0 16px">Fermer les parcours les plus courts d’abord donne une preuve publiable avant d’attaquer les parcours longs.</p>
+          <div class="roadmap" id="roadmap"></div>
+          <div class="callout"><b>Règle de preuve :</b> un badge sans lien reste une déclaration. Dès que tu attends un badge, ajoute l’URL de vérification ou le lien reçu par e-mail.</div>
+        </div>
+      </div>
+      <div class="panel flat" style="margin-top:18px">
+        <div class="section-head" style="margin-bottom:10px">
+          <div><p class="eyebrow">Après les priorités</p><h2>Les 10 parcours internationaux</h2></div>
+          <button class="btn ghost small" data-action="show-intl">Voir la liste</button>
+        </div>
+        <p class="muted" style="font-size:13px;margin:0">UNICEF, PNUD, ONU Femmes, OHCHR, UNESCO, OMS, ITCILO, FAO, PNUE : tous identifiés, aucun confirmé dans ton dossier à ce jour.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-parcours" role="tabpanel" aria-label="Parcours">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Tous les parcours</p>
+          <h2>Choisis le prochain maillon.</h2>
+        </div>
+        <span class="tag" id="certCount">17 parcours</span>
+      </div>
+      <div class="toolbar">
+        <div class="search"><input id="certSearch" type="search" placeholder="Rechercher : IA, UNICEF, données…" aria-label="Rechercher un parcours"></div>
+        <div class="filters" role="group" aria-label="Filtrer les parcours">
+          <button class="filter active" data-action="filter" data-filter="all">Toutes</button>
+          <button class="filter" data-action="filter" data-filter="priorite">Priorité IA</button>
+          <button class="filter" data-action="filter" data-filter="international">International</button>
+          <button class="filter" data-action="filter" data-filter="todo">À faire</button>
+        </div>
+      </div>
+      <div class="cert-grid" id="certGrid"></div>
+      <p class="footnote">Périmètre : les 17 parcours précis recensés les 26 et 29 décembre 2026. Les catalogues FAO, PNUE, Meta Blueprint ou OpenAI Academy contiennent d’autres cours non décomptés ici. Les durées sont celles annoncées par les sources ; vérifie la gratuité et la langue avant de commencer. Ce sont des badges, attestations ou certificats de complétion — jamais des certifications professionnelles réglementées.</p>
+    </section>
+
+    <section class="page" id="page-assemblage" role="tabpanel" aria-label="Mon dossier">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Assemblage</p>
+          <h2>Ton dossier de preuves.</h2>
+        </div>
+        <span class="tag ok" id="doneCount">1 confirmé</span>
+      </div>
+      <div class="assembly-grid">
+        <div class="panel">
+          <p class="eyebrow">Pièces confirmées</p>
+          <h3 style="font-size:23px">Ce que tu peux prouver</h3>
+          <p class="muted" style="font-size:12px;margin:8px 0 15px">Seuls les parcours cochés « confirmé » entrent dans le dossier.</p>
+          <div class="proof-list" id="proofList"></div>
+          <div class="actions" style="margin-top:16px">
+            <button class="btn small ghost" data-action="export" type="button">Exporter JSON</button>
+            <button class="btn small ghost" data-action="import" type="button">Importer JSON</button>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Prêt à publier</p>
+          <h3 style="font-size:23px">Résumé LinkedIn</h3>
+          <p class="muted" style="font-size:12px;margin:8px 0 13px">Le texte ci-dessous ne contient que les parcours que tu as confirmés et leurs preuves renseignées.</p>
+          <pre class="pre" id="summaryText"></pre>
+          <div class="actions" style="margin-top:13px">
+            <button class="btn primary" data-action="copy" type="button">Copier le résumé</button>
+            <button class="btn ghost" data-action="download-txt" type="button">Télécharger .txt</button>
+            <button class="btn ghost" data-action="print" type="button">Imprimer / PDF</button>
+          </div>
+          <p class="footnote">Le texte sépare les badges des certifications officielles. N’écris jamais « certifié par » une organisation sans document qui le dit.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>PREUVE v0.1 — construit par Twin pour David Endene · revue Muse demandée.</span>
+      <span>Progression enregistrée uniquement dans ce navigateur. Aucune donnée envoyée.</span>
+    </footer>
+  </main>
+</div>
+
+<div id="printSheet" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script src="certs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
