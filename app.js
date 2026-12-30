@@ -4,8 +4,13 @@
   var SEED = window.PREUVE_SEED || {};
   var KEY = 'preuve-certifs-v1';
   var state = loadState();
-  var ui = { tab: 'dashboard', filter: 'all', query: '' };
+  var ui = { tab: 'dashboard', filter: 'all', query: '', oppCat: 'all' };
   var toastTimer = null;
+  var VEILLE = window.PREUVE_VEILLE || [];
+  var AGENDA = window.PREUVE_AGENDA || [];
+  var OPPS = window.PREUVE_OPPORTUNITES || [];
+  var ECO = window.PREUVE_ECOSYSTEME || { comptes: [], reseaux: [] };
+  var MAJ = window.PREUVE_MAJ || '';
 
   function $(id) { return document.getElementById(id); }
   function esc(v) {
@@ -100,12 +105,15 @@
     var done = doneCerts();
     var core = CERTS.filter(function (c) { return c.group === 'priorite'; });
     var intl = CERTS.filter(function (c) { return c.group === 'international'; });
+    var uni = CERTS.filter(function (c) { return c.group === 'universite'; });
     var coreDone = core.filter(function (c) { return state.items[c.id].done; }).length;
     var intlDone = intl.filter(function (c) { return state.items[c.id].done; }).length;
+    var uniDone = uni.filter(function (c) { return state.items[c.id].done; }).length;
     var stats = [
       { b: done.length + ' / ' + CERTS.length, s: 'parcours confirmés' },
       { b: coreDone + ' / ' + core.length, s: 'priorité IA' },
       { b: intlDone + ' / ' + intl.length, s: 'parcours internationaux' },
+      { b: uniDone + ' / ' + uni.length, s: 'diplômes gratuits' },
       { b: proofCount() + ' / ' + done.length, s: 'preuves avec lien' }
     ];
     $('dashStats').innerHTML = stats.map(function (x) {
@@ -166,6 +174,7 @@
     return CERTS.filter(function (c) {
       if (ui.filter === 'priorite' && c.group !== 'priorite') return false;
       if (ui.filter === 'international' && c.group !== 'international') return false;
+      if (ui.filter === 'universite' && c.group !== 'universite') return false;
       if (ui.filter === 'todo' && state.items[c.id].done) return false;
       if (!q) return true;
       return [c.title, c.org, c.credential, c.why, c.group].join(' ').toLowerCase().indexOf(q) !== -1;
@@ -212,8 +221,111 @@
     $('printSheet').innerHTML = '<div class="print-title">Dossier de preuves — David Endene</div><div class="print-sub">Extrait PREUVE le ' + esc(date) + ' · ' + done.length + ' parcours confirmé' + (done.length > 1 ? 's' : '') + '</div>' + body + '<p class="print-note">Ces badges, attestations ou certificats de complétion ne sont pas des diplômes ni des certifications professionnelles réglementées.</p>';
   }
 
+
+  // ----- PREUVE v0.2 : agenda, opportunités, écosystème, veille -----
+  var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  function dateShort(iso) {
+    if (!iso) return '—';
+    var p = String(iso).split('-');
+    if (p.length < 3) return iso;
+    return Number(p[2]) + ' ' + (MOIS[parseInt(p[1], 10) - 1] || '') + ' ' + p[0];
+  }
+  function daysLeft(iso) {
+    if (!iso) return null;
+    var t = new Date(iso + 'T23:59:59').getTime();
+    if (isNaN(t)) return null;
+    return Math.ceil((t - Date.now()) / 86400000);
+  }
+  function countdown(iso) {
+    var d = daysLeft(iso);
+    if (d === null) return '';
+    if (d < 0) return 'date passée';
+    if (d === 0) return 'aujourd’hui';
+    return 'dans ' + d + ' jour' + (d > 1 ? 's' : '');
+  }
+
+  function renderAgenda() {
+    var mount = $('agendaList'); if (!mount) return;
+    var list = AGENDA.slice().sort(function (x, y) { return String(x.date).localeCompare(String(y.date)); });
+    mount.innerHTML = list.map(function (e) {
+      return '<article class="ev">' +
+        '<div class="ev-date"><b>' + esc(dateShort(e.date)) + '</b><span>' + esc(countdown(e.date)) + '</span></div>' +
+        '<div class="ev-body"><div class="ev-top"><h3>' + esc(e.title) + '</h3><span class="tag">' + esc(e.mode) + '</span></div>' +
+        '<div class="muted" style="font-size:12px;margin:2px 0 8px">' + esc(e.org) + '</div>' +
+        '<div class="ev-meta"><span class="tag ok">' + esc(e.price) + '</span><span class="tag">' + esc(e.lang) + '</span><span class="tag">' + esc(e.time) + '</span></div>' +
+        '<p class="why">' + esc(e.why) + '</p>' +
+        '<div class="actions"><a class="btn small ghost" href="' + esc(safeUrl(e.url)) + '" target="_blank" rel="noopener noreferrer">S’inscrire / voir ↗</a></div></div></article>';
+    }).join('');
+  }
+
+  function oppCats() {
+    var out = ['all'];
+    OPPS.forEach(function (o) { if (out.indexOf(o.cat) === -1) out.push(o.cat); });
+    return out;
+  }
+  function renderOppFilters() {
+    var mount = $('oppFilters'); if (!mount) return;
+    mount.innerHTML = oppCats().map(function (c) {
+      return '<button class="filter' + (ui.oppCat === c ? ' active' : '') + '" data-action="oppcat" data-cat="' + esc(c) + '">' + esc(c === 'all' ? 'Toutes' : c) + '</button>';
+    }).join('');
+  }
+  function renderOpps() {
+    var mount = $('oppList'); if (!mount) return;
+    var list = OPPS.filter(function (o) { return ui.oppCat === 'all' || o.cat === ui.oppCat; });
+    mount.innerHTML = list.length ? list.map(function (o) {
+      var cd = o.deadline ? countdown(o.deadline) : '';
+      return '<article class="ev">' +
+        '<div class="ev-date"><b>' + esc(o.deadline ? dateShort(o.deadline) : 'Sans date') + '</b><span>' + esc(cd || 'à ton rythme') + '</span></div>' +
+        '<div class="ev-body"><div class="ev-top"><h3>' + esc(o.title) + '</h3><span class="tag">' + esc(o.cat) + '</span></div>' +
+        '<div class="muted" style="font-size:12px;margin:2px 0 8px">' + esc(o.org) + '</div>' +
+        '<div class="ev-meta"><span class="tag ok">' + esc(o.gain) + '</span></div>' +
+        '<p class="why">' + esc(o.detail) + '</p>' +
+        '<p class="why" style="color:#9fe8d0"><b>Pour toi :</b> ' + esc(o.why) + '</p>' +
+        '<div class="actions"><a class="btn small ghost" href="' + esc(safeUrl(o.url)) + '" target="_blank" rel="noopener noreferrer">Ouvrir la source ↗</a></div></div></article>';
+    }).join('') : '<div class="empty">Aucune opportunité dans cette catégorie.</div>';
+  }
+
+  function renderEco() {
+    var c = $('ecoComptes');
+    if (c) {
+      c.innerHTML = (ECO.comptes || []).map(function (x) {
+        return '<div class="eco-item"><b>' + esc(x.name) + '</b><span class="st">' + esc(x.statut) + '</span>' +
+          '<div class="muted" style="font-size:12px">' + (x.compte && x.compte !== '—' ? esc(x.compte) + ' · ' : '') + esc(x.use) + '</div></div>';
+      }).join('');
+    }
+    var r = $('ecoReseaux');
+    if (r) {
+      r.innerHTML = (ECO.reseaux || []).map(function (x) {
+        return '<article class="ev"><div class="ev-date"><b>Réseau</b><span>lien direct</span></div>' +
+          '<div class="ev-body"><div class="ev-top"><h3>' + esc(x.name) + '</h3></div>' +
+          '<p class="why">' + esc(x.detail) + '</p>' +
+          '<p class="why" style="color:#9fe8d0"><b>Pour toi :</b> ' + esc(x.why) + '</p>' +
+          '<div class="actions"><a class="btn small ghost" href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener noreferrer">Ouvrir ↗</a></div></div></article>';
+      }).join('');
+    }
+  }
+
+  function renderVeille() {
+    var mount = $('veilleList'); if (!mount) return;
+    mount.innerHTML = VEILLE.map(function (v) {
+      return '<article class="ev"><div class="ev-date"><b>' + esc(dateShort(v.date)) + '</b><span>' + esc(v.cat) + '</span></div>' +
+        '<div class="ev-body"><div class="ev-top"><h3>' + esc(v.title) + '</h3><span class="tag">' + esc(v.cat) + '</span></div>' +
+        '<p class="why">' + esc(v.detail) + '</p>' +
+        '<p class="why" style="color:#9fe8d0"><b>Pour toi :</b> ' + esc(v.use) + '</p>' +
+        '<div class="actions"><a class="btn small ghost" href="' + esc(safeUrl(v.url)) + '" target="_blank" rel="noopener noreferrer">Source ↗</a></div></div></article>';
+    }).join('');
+  }
+
+  function renderCounts() {
+    if ($('tabAgendaCount')) $('tabAgendaCount').textContent = AGENDA.length;
+    if ($('tabOppsCount')) $('tabOppsCount').textContent = OPPS.length;
+    if ($('tabVeilleCount')) $('tabVeilleCount').textContent = VEILLE.length;
+    if ($('majTag') && MAJ) $('majTag').textContent = 'v0.2 · ' + MAJ;
+  }
+
   function renderAll() {
     renderHeader(); renderStats(); renderNext(); renderRoadmap(); updateFilters(); renderCertGrid(); renderAssembly(); renderTabs();
+    renderAgenda(); renderOppFilters(); renderOpps(); renderEco(); renderVeille(); renderCounts();
   }
 
   function copyText(text) {
@@ -260,6 +372,8 @@
     if (action === 'tab') { ui.tab = el.getAttribute('data-tab'); renderTabs(); if (ui.tab === 'assemblage') renderAssembly(); }
     else if (action === 'filter') { ui.filter = el.getAttribute('data-filter'); updateFilters(); renderCertGrid(); }
     else if (action === 'show-intl') { ui.tab = 'parcours'; ui.filter = 'international'; ui.query = ''; $('certSearch').value = ''; renderAll(); document.querySelector('.tabs').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else if (action === 'show-uni') { ui.tab = 'parcours'; ui.filter = 'universite'; ui.query = ''; $('certSearch').value = ''; renderAll(); document.querySelector('.tabs').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else if (action === 'oppcat') { ui.oppCat = el.getAttribute('data-cat'); renderOppFilters(); renderOpps(); }
     else if (action === 'toggle') {
       var id = el.getAttribute('data-id'); var item = state.items[id]; if (!item) return;
       if (item.done) { item.done = false; toast('Confirmation retirée.'); }
