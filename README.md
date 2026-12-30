@@ -1,45 +1,36 @@
-# PREUVE v0.1
+# PREUVE v0.2
 
-**L’assembleur de certifications gratuites.** Un seul tableau de bord pour suivre 17 parcours recensés, conserver la preuve de complétion et générer un résumé LinkedIn honnête.
+**Tableau de bord des certifications gratuites, diplômes, agenda, opportunités et veille IA.** Un seul dossier pour suivre les parcours, garder la preuve de complétion et générer un résumé LinkedIn honnête.
 
-## Ce que fait l’application
+Mise à jour : 30 décembre 2026.
 
-- **Tableau de bord** : 1 parcours confirmé au départ (OpenAI Academy — AI Foundations, 18/12/2026), 16 non confirmés ; prochain maillon conseillé et feuille de route.
-- **Parcours** : 7 priorités IA + 10 parcours internationaux, avec organisme, durée annoncée, type de badge et lien officiel.
-- **Preuves** : case « Je l’ai terminé », date, URL de vérification, note ; sauvegarde dans le navigateur (localStorage).
-- **Mon dossier** : résumé LinkedIn et dossier imprimable généré uniquement depuis les parcours confirmés ; export/import JSON.
+## Ce que contient l’application
 
-## Limites assumées
-
-- Prototype **local-first** : pas de compte, pas de base de données partagée, pas de paiement branché. Chaque navigateur garde sa propre progression.
-- Les 17 parcours sont ceux recensés les 26 et 29 décembre 2026. Les catalogues FAO, PNUE, Meta Blueprint et OpenAI Academy contiennent d’autres cours non décomptés.
-- Les liens, durées et modalités de certificat doivent être recontrôlés avant inscription. « Gratuit » s’entend au moment de la vérification.
-- **Badges, attestations et certificats de complétion uniquement** : jamais des diplômes ni des certifications professionnelles réglementées.
-- Aucune donnée n’est envoyée à un serveur par l’application. Les liens externes s’ouvrent dans un nouvel onglet.
-
-## Lancer / déployer
-
-Site statique, sans dépendance :
-
-```bash
-python3 -m http.server 8080
-# puis http://localhost:8080/preuve-certifs/
-```
-
-GitHub Pages : dépôt `preuve-certifs`, branche `main`, racine `/`.
+- **Tableau de bord** : 25 parcours recensés (12 priorité IA, 10 internationaux, 3 diplômes gratuits), 1 confirmé (OpenAI Academy — AI Foundations, 18/12/2026), prochain maillon conseillé et feuille de route.
+- **Parcours** : filtres Priorité IA / International / Diplômes / À faire, recherche, cases « Je l’ai terminé », date, URL de preuve, note ; sauvegarde navigateur (localStorage).
+- **Agenda** : 9 rendez-vous en ligne gratuits de janvier à juin 2027 (webinaires français, AI for Good de l’UIT, AI for Good Global Summit, Geneva AI Summit).
+- **Opportunités** : 13 fiches avec date limite — Africa AiPreneur Prize (22/01/2027), Horizon Europe International cooperation in AI (18/03/2027), bourse MBZUAI, postes CeSIA, CERN openlab, plateformes d’entraînement IA (DataAnnotation, Mercor, Outlier…), baromètre et plateformes freelance.
+- **Écosystème IA** : état des 12 services et IA reliés aux comptes (Google, GitHub, LinkedIn, X, Supabase, Netlify, Stripe, Gemini, YouTube, Content Rewards) et 10 réseaux rares (Kwaai, Agent Community, Remote Builders, AI for Good, CERN, DeepMind, Kaggle, Hugging Face, Xpert-NET, Skool).
+- **Veille IA** : 10 sorties et faits marquants du 29–30 décembre 2026 (Claude Opus 5.6, GPT-6.3 Astra, Antigravity, MiniCPM-o 5.5, Seedance 2.6, Lyria 4, TinyASR…).
+- **Mon dossier** : résumé LinkedIn, dossier imprimable, export/import JSON.
 
 ## Fichiers
 
-- `index.html` — structure de l’application
-- `styles.css` — design responsive
-- `certs.js` — données des 17 parcours et état initial confirmé
-- `app.js` — logique locale, dossier et import/export
-- `manifest.webmanifest` + `icon.svg` — installation PWA légère
+- `index.html` — structure à 8 onglets
+- `styles.css` — design responsive (ajouts v0.2 en fin de fichier)
+- `certs.js` — 25 parcours (`priorite`, `international`, `universite`) + état initial confirmé
+- `veille.js` — données datées : `PREUVE_VEILLE`, `PREUVE_AGENDA`, `PREUVE_OPPORTUNITES`, `PREUVE_ECOSYSTEME`
+- `app.js` — logique locale, rendu des nouvelles sections, filtres, dossier, import/export
+- `manifest.webmanifest` + `icon.svg` — PWA légère
 
-## État
+## Mettre à jour (évolutif)
 
-**CONSTRUIT_NON_TESTÉ** avant vérification navigateur, puis **TESTÉ_NON_PUBLIÉ**, puis **PUBLIÉ_NON_VÉRIFIÉ** après activation Pages. Ne jamais écrire « terminé » avant contrôle de l’URL publique et du parcours principal.
+Les trois onglets Agenda, Opportunités, Écosystème et Veille sont rendus depuis `veille.js` : pour ajouter une entrée, il suffit d’ajouter un objet dans le tableau correspondant (date ISO `AAAA-MM-JJ`, titre, détail, « pour toi », URL). Les compteurs des onglets suivent automatiquement. Les parcours s’ajoutent dans `certs.js` avec `group: "priorite" | "international" | "universite"` et un `order` croissant.
 
-## Suite micro-SaaS (non branchée)
+## Limites assumées
 
-Pour un vrai service multi-utilisateur : auth, base de données, synchronisation, paiement et politique de confidentialité. Ne pas afficher de prix actif avant d’avoir encaissé et testé le parcours.
+- Prototype **local-first** : pas de compte, pas de base partagée, pas de paiement branché.
+- Les 25 parcours et les 32 fiches (agenda, opportunités, réseaux, veille) sont ceux recensés du 26 au 30 décembre 2026. Dates limites et montants doivent être revérifiés avant toute démarche : aucun dossier n’a été déposé.
+- **Badges, attestations et certificats de complétion** pour la plupart ; seuls WorldQuant University (certificat et master accrédités), Harvard CS50 AI, Oracle et Databricks délivrent des titres ou certifications à leur nom.
+- Les statuts de l’onglet Écosystème sont ceux constatés le 30/12/2026 : aucune clé n’est stockée ni exposée dans le site.
+- Aucune donnée n’est envoyée à un serveur par l’application.
