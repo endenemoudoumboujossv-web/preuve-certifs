@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#07101c">
-  <meta name="description" content="PREUVE — tableau de bord et dossier de preuves pour certifications gratuites. Badges, attestations et certificats de complétion.">
-  <title>PREUVE — L’assembleur de certifications</title>
+  <meta name="description" content="PREUVE v0.2 — certifications gratuites, diplômes gratuits, agenda international, opportunités, écosystème IA et veille du 30 décembre 2026.">
+  <title>PREUVE — certifications, diplômes, agenda et veille IA</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
@@ -18,7 +18,7 @@
         <span class="logo" aria-hidden="true">P</span>
         <span>PREUVE<small>par Twin · dossier de compétences</small></span>
       </a>
-      <div class="top-meta"><span class="pulse" aria-hidden="true"></span><span id="topCount">17 parcours · 1 seul dossier</span></div>
+      <div class="top-meta"><span class="pulse" aria-hidden="true"></span><span id="topCount">25 parcours · 1 seul dossier</span><span class="majtag" id="majTag">v0.2 · 30 décembre 2026</span></div>
     </div>
   </header>
 
@@ -30,24 +30,29 @@
           <h1>Toutes tes certifications.<br><span>Un seul dossier.</span></h1>
           <p class="lede">Repère ce qui reste à faire, ouvre le bon parcours, garde la preuve et assemble un résumé crédible à publier — sans inventer aucun badge.</p>
           <div class="intro-chips" aria-label="Caractéristiques">
-            <span class="chip">17 parcours recensés</span>
+            <span class="chip">25 parcours recensés</span>
             <span class="chip">1 confirmé</span>
-            <span class="chip">Données locales</span>
-            <span class="chip">Badges de complétion, pas diplômes</span>
+            <span class="chip">3 diplômes gratuits</span>
+            <span class="chip">9 rendez-vous</span>
+            <span class="chip">10 actus du 30/12</span>
           </div>
         </div>
         <aside class="hero-side" aria-label="Progression">
-          <div class="hero-num" id="heroNum">1 / 17</div>
+          <div class="hero-num" id="heroNum">1 / 25</div>
           <div class="hero-label">parcours confirmés dans ton dossier</div>
           <div class="progress" aria-hidden="true"><i id="heroProgress" style="width:6%"></i></div>
-          <div class="hero-note" id="heroNote">1 confirmé · 16 à faire ou à confirmer</div>
+          <div class="hero-note" id="heroNote">1 confirmé · 24 à faire ou à confirmer</div>
         </aside>
       </div>
     </section>
 
     <nav class="tabs" role="tablist" aria-label="Sections de PREUVE">
       <button class="tab active" role="tab" aria-selected="true" data-action="tab" data-tab="dashboard">Tableau de bord</button>
-      <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="parcours">Parcours <small id="tabParcoursCount">17</small></button>
+      <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="parcours">Parcours <small id="tabParcoursCount">25</small></button>
+      <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="agenda">Agenda <small id="tabAgendaCount">9</small></button>
+      <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="opps">Opportunités <small id="tabOppsCount">13</small></button>
+      <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="eco">Écosystème IA</button>
+      <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="veille">Veille IA <small id="tabVeilleCount">10</small></button>
       <button class="tab" role="tab" aria-selected="false" data-action="tab" data-tab="assemblage">Mon dossier <small id="tabDoneCount">1</small></button>
     </nav>
 
@@ -68,7 +73,12 @@
           <div><p class="eyebrow">Après les priorités</p><h2>Les 10 parcours internationaux</h2></div>
           <button class="btn ghost small" data-action="show-intl">Voir la liste</button>
         </div>
-        <p class="muted" style="font-size:13px;margin:0">UNICEF, PNUD, ONU Femmes, OHCHR, UNESCO, OMS, ITCILO, FAO, PNUE : tous identifiés, aucun confirmé dans ton dossier à ce jour.</p>
+        <p class="muted" style="font-size:13px;margin:0 0 14px">UNICEF, PNUD, ONU Femmes, OHCHR, UNESCO, OMS, ITCILO, FAO, PNUE : tous identifiés, aucun confirmé dans ton dossier à ce jour.</p>
+        <div class="section-head" style="margin-bottom:10px">
+          <div><p class="eyebrow">Diplômes gratuits</p><h2>Certificat et master WorldQuant University, CS50 AI</h2></div>
+          <button class="btn ghost small" data-action="show-uni">Voir les diplômes</button>
+        </div>
+        <p class="muted" style="font-size:13px;margin:0">Trois parcours diplômants ajoutés le 30/12 : le certificat d’études supérieures et le master de WorldQuant University (candidatures jusqu’au 5 janvier 2027) et le certificat gratuit de Harvard CS50 AI.</p>
       </div>
     </section>
 
@@ -78,7 +88,7 @@
           <p class="eyebrow">Tous les parcours</p>
           <h2>Choisis le prochain maillon.</h2>
         </div>
-        <span class="tag" id="certCount">17 parcours</span>
+        <span class="tag" id="certCount">25 parcours</span>
       </div>
       <div class="toolbar">
         <div class="search"><input id="certSearch" type="search" placeholder="Rechercher : IA, UNICEF, données…" aria-label="Rechercher un parcours"></div>
@@ -86,11 +96,12 @@
           <button class="filter active" data-action="filter" data-filter="all">Toutes</button>
           <button class="filter" data-action="filter" data-filter="priorite">Priorité IA</button>
           <button class="filter" data-action="filter" data-filter="international">International</button>
+          <button class="filter" data-action="filter" data-filter="universite">Diplômes</button>
           <button class="filter" data-action="filter" data-filter="todo">À faire</button>
         </div>
       </div>
       <div class="cert-grid" id="certGrid"></div>
-      <p class="footnote">Périmètre : les 17 parcours précis recensés les 26 et 29 décembre 2026. Les catalogues FAO, PNUE, Meta Blueprint ou OpenAI Academy contiennent d’autres cours non décomptés ici. Les durées sont celles annoncées par les sources ; vérifie la gratuité et la langue avant de commencer. Ce sont des badges, attestations ou certificats de complétion — jamais des certifications professionnelles réglementées.</p>
+      <p class="footnote">Périmètre : 25 parcours précis recensés du 26 au 30 décembre 2026 (12 priorités IA, 10 internationaux, 3 diplômes gratuits). Les catalogues FAO, PNUE, Meta Blueprint ou OpenAI Academy contiennent d’autres cours non décomptés ici. Les durées sont celles annoncées par les sources ; vérifie la gratuité et la langue avant de commencer. Ce sont des badges, attestations ou certificats de complétion — jamais des certifications professionnelles réglementées.</p>
     </section>
 
     <section class="page" id="page-assemblage" role="tabpanel" aria-label="Mon dossier">
@@ -127,8 +138,51 @@
       </div>
     </section>
 
+    
+    <section class="page" id="page-agenda" role="tabpanel" aria-label="Agenda">
+      <div class="section-head">
+        <div><p class="eyebrow">Rendez-vous internationaux en ligne</p><h2>L’agenda des prochains jours.</h2></div>
+        <span class="tag" id="agendaCount">9 rendez-vous</span>
+      </div>
+      <p class="muted" style="font-size:13px;margin:0 0 18px">Webinaires et sommets gratuits relevés le 30 décembre 2026. Les horaires sont ceux annoncés par l’organisateur : vérifie le lien avant de t’inscrire.</p>
+      <div class="ev-list" id="agendaList"></div>
+      <p class="footnote">Aucun de ces événements n’a été réservé ni payé. Les inscriptions et les places sont gérées par chaque organisateur.</p>
+    </section>
+
+    <section class="page" id="page-opps" role="tabpanel" aria-label="Opportunités">
+      <div class="section-head">
+        <div><p class="eyebrow">Concours, subventions, télétravail, freelance</p><h2>Les occasions, avec leur date limite.</h2></div>
+        <span class="tag" id="oppsCount">13 opportunités</span>
+      </div>
+      <div class="filters" id="oppFilters" role="group" aria-label="Filtrer les opportunités" style="margin-bottom:16px"></div>
+      <div class="ev-list" id="oppList"></div>
+      <p class="footnote">Montants, taux et dates tels qu’annoncés par les organisateurs le 30 décembre 2026. Aucune démarche n’a été lancée : chaque lien mène à la source officielle ou au comparatif utilisé.</p>
+    </section>
+
+    <section class="page" id="page-eco" role="tabpanel" aria-label="Écosystème IA">
+      <div class="section-head">
+        <div><p class="eyebrow">Comptes branchés et réseaux rares</p><h2>Ce qui est connecté, et où aller.</h2></div>
+        <span class="tag">État du 30/12/2026</span>
+      </div>
+      <p class="eyebrow" style="margin-top:4px">Services et IA reliés à tes comptes</p>
+      <div class="eco-grid" id="ecoComptes"></div>
+      <p class="eyebrow">Réseaux et coulisses méconnus des grands organismes</p>
+      <div class="ev-list" id="ecoReseaux"></div>
+      <p class="footnote">État constaté le 30 décembre 2026 à partir des connexions autorisées : aucune clé n’est affichée ici. Les statuts peuvent changer sans préavis ; « lecture seule » signifie que l’écriture a été refusée au dernier essai.</p>
+    </section>
+
+    <section class="page" id="page-veille" role="tabpanel" aria-label="Veille IA">
+      <div class="section-head">
+        <div><p class="eyebrow">Nouveautés mondiales de l’IA</p><h2>La veille du 30 décembre 2026.</h2></div>
+        <span class="tag" id="veilleCount">10 actus</span>
+      </div>
+      <p class="muted" style="font-size:13px;margin:0 0 18px">Dix sorties et faits marquants des derniers jours, triés pour tes projets. Chaque fiche renvoie à sa source.</p>
+      <div class="ev-list" id="veilleList"></div>
+      <p class="footnote">Sources du jour : AIBriefs, vcdx133, The Independent AI, ActuIA, dcod.ch, Cognenza, ai.info, Early Access AI, blog Global AI Community. Les prix et disponibilités sont ceux annoncés par les éditeurs.</p>
+    </section>
+
     <footer class="footer">
-      <span>PREUVE v0.1 — construit par Twin pour David Endene · revue Muse demandée.</span>
+      <span>PREUVE v0.2 — construit par Twin pour David Endene · mise à jour du 30 décembre 2026 · revue Muse demandée.</span>
       <span>Progression enregistrée uniquement dans ce navigateur. Aucune donnée envoyée.</span>
     </footer>
   </main>
@@ -139,6 +193,7 @@
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script src="certs.js"></script>
+<script src="veille.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
